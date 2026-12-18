@@ -1,30 +1,166 @@
 <!doctype html>
-<html lang="ja">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="format-detection" content="telephone=no">
-  <meta name="theme-color" content="#0d7b8a">
-  <meta name="description" content="ポケマネ｜安心・簡単なキャッシング。">
-  <title>ポケマネ | 安心・簡単なキャッシング</title>
-  <link rel="stylesheet" href="./base.css">
-  <link rel="stylesheet" href="./home.css">
-  <link rel="stylesheet" href="./lead-form.css">
-  <style>.not-found{min-height:100vh;display:grid;place-items:center;padding:32px;background:#f5f7f8;color:#16272b;text-align:center;font-family:Arial,"Noto Sans JP",sans-serif}.not-found strong{display:block;font-size:76px;line-height:1;color:#0d7b8a}.not-found p{margin:18px 0 0;color:#66777b;font-size:16px}</style>
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <title>SBIR 115-116 年度補助計劃｜晟達國際資產有限公司</title>
+  <meta name="description" content="晟達國際資產有限公司提供中小企業創業補助資訊與申請諮詢，歡迎預約聯絡。">
+  <link rel="icon" href="./assets/sbir/brand.webp">
+  <link rel="preload" href="./assets/sbir/cover.png" as="image">
+  <link rel="stylesheet" href="./sbir.css">
+  <script src="./sbir.js" defer></script>
 </head>
 <body>
-  <div id="app"></div>
-  <script>
-    (()=>{
-      const page=new URLSearchParams(location.search).get('page');
-      if(!/^(main|page[1-9][0-9]*)$/.test(page||'')){
-        document.title='404 | Page Not Found';
-        document.body.innerHTML='<main class="not-found"><div><strong>404</strong><p>ページが見つかりません。</p></div></main>';
-        return;
-      }
-      const appScript=document.createElement('script');appScript.type='module';appScript.src='./assets/index-N6zoiNVw-v6.js';document.body.appendChild(appScript);
-      const formScript=document.createElement('script');formScript.src='./lead-form-v8.js';document.body.appendChild(formScript);
-    })();
-  </script>
+  <main id="notice" class="notice" aria-live="polite">
+    <div><h1 id="notice-title">載入中…</h1><p id="notice-description"></p>
+      <noscript>請啟用 JavaScript 以使用預約功能。</noscript>
+      <button class="outline" type="button" id="retry" hidden>重新載入</button>
+    </div>
+  </main>
+  <div id="site" hidden>
+    <header class="masthead">
+      <div class="container top">
+        <a class="brand" href="#1"><img src="./assets/sbir/brand.webp" width="60" height="60" alt="晟達"><span>晟達國際資產有限公司</span></a>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單" type="button"><i></i></button>
+        <nav id="nav" aria-label="主選單">
+          <a href="#1">簡介</a>
+          <a href="#2">公司介紹</a>
+          <a href="#3">常見問題</a>
+          <a href="#4">客戶見證</a>
+          <a href="#5">聯絡我們</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="1">
+        <div class="container">
+          <h1><b><span class="digits">116</span>年創業補助</b><br>中小企業申請諮詢</h1>
+          <div class="intro">
+            <p>民間諮詢服務，非政府機關網站</p>
+            <p>點擊諮詢聯絡賴 發送姓名等資料申辦</p>
+            <p>晟達國際資產有限公司全程保密協助</p>
+          </div>
+          <div class="highlights">
+            <p>補助資格與金額以各方案審核結果為準</p>
+            <p>全程協助申辦 無任何收費</p>
+          </div>
+          <a class="outline" href="#5">立即聯絡辦理</a>
+        </div>
+      </section>
+      <section class="container section about" id="2" aria-label="公司介紹">
+        <article>
+          <img src="./assets/sbir/program.webp" alt="各類補助項目圖例" width="640" height="360" loading="lazy">
+          <div><h2><b>全程協助申辦</b></h2>
+            <p>為您整理適合的補助方案與申請資料<br>全程協助申辦 無任何收費</p>
+          </div>
+        </article>
+        <article>
+          <img src="./assets/sbir/service.webp" alt="面對面諮詢" width="640" height="360" loading="lazy">
+          <div><h2><em><b>客戶至上的服務理念</b></em></h2>
+            <p>以客戶需求為核心，提供量身打造的智慧解決方案，確保合作成功與長遠成長。</p>
+          </div>
+        </article>
+        <article>
+          <img src="./assets/sbir/company.webp" alt="公司團隊" width="640" height="360" loading="lazy">
+          <div><h2>晟達國際資產<br>補助諮詢</h2>
+            <p>協助中小企業了解申請資格及送件流程</p>
+          </div>
+        </article>
+      </section>
+      <section class="container section faq" id="3">
+        <h2>常見問題解答</h2>
+        <p class="subtitle">我們整理了常見的疑問與解答，幫助您更快了解我們的服務內容與合作流程。</p>
+        <details>
+          <summary>合作流程是什麼？</summary>
+          <p>我們的合作流程包括需求分析、方案設計、技術實施及後續支援，確保每個階段都透明順暢。</p>
+        </details>
+        <details>
+          <summary>是否提供技術培訓？</summary>
+          <p>是的，我們提供完整的技術培訓與使用手冊，確保客戶能自主操作並維護系統。</p>
+        </details>
+        <details>
+          <summary>有沒有補助方案支援？</summary>
+          <p>我們協助客戶了解台灣政府的 AI 補助計畫，並提供專業輔導。申請資格與審查方式請參閱 <a href="https://sbir.org.tw/sbir/info" target="_blank" rel="noopener noreferrer">SBIR 計畫簡介</a>。</p>
+        </details>
+      </section>
+      <section class="container section stories" id="4">
+        <h2>客戶見證</h2>
+        <p class="subtitle">我們的專業服務贏得眾多客戶的高度肯定與推薦，期待與您攜手共創未來。</p>
+        <div class="cards">
+          <article>
+            <img loading="lazy" width="400" height="300" src="./assets/sbir/technology.webp" alt="科技業">
+            <h3>科技公司CEO</h3>
+            <p>Meta的AI解決方案大大提升了我們的數據分析能力，合作非常愉快而且成果顯著。</p>
+            <a class="outline" href="#5">了解更多</a>
+          </article>
+          <article>
+            <img loading="lazy" width="400" height="300" src="./assets/sbir/industry.webp" alt="製造業自動化生產線">
+            <h3>製造業經理</h3>
+            <p>導入智慧自動化後，我們的生產效率提升了30%，成本顯著降低，非常滿意。</p>
+            <a class="outline" href="#5">查看更多</a>
+          </article>
+          <article>
+            <img loading="lazy" width="400" height="300" src="./assets/sbir/finance.webp" alt="金融業">
+            <h3>金融業顧問</h3>
+            <p>Meta的專業團隊幫助我們建立了高效的風控系統，服務非常到位，值得推薦。</p>
+            <a class="outline" href="#5">聯絡我們</a>
+          </article>
+        </div>
+      </section>
+      <section class="section contact" id="5">
+        <div class="container">
+          <h2>聯絡我們</h2>
+          <p class="subtitle">填寫送件資料預約辦理！</p>
+          <form id="consultation" method="post" aria-label="預約辦理">
+            <label>姓名 <span>*</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100" required>
+            </label>
+            <label>電子信箱 <span>*</span>
+              <input type="email" name="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label>電話號碼 <span>*</span>
+              <input type="tel" name="phone" autocomplete="tel" maxlength="40" required>
+            </label>
+            <label>訊息 <span>*</span>
+              <textarea name="message" maxlength="3000" rows="5" aria-describedby="privacy" required></textarea>
+            </label>
+            <fieldset>
+              <legend>警示戶暫無辦理 <span>*</span></legend>
+              <label><input type="radio" name="warning_account" value="警示戶" required>警示戶</label>
+              <label><input type="radio" name="warning_account" value="非警示戶" required>非警示戶</label>
+            </fieldset>
+            <label>賴ID <span>*</span>
+              <input type="text" name="line_id" maxlength="100" placeholder="為確保您的隱私請訊息發送補助試算給我們 我們將全程免費為您申辦" autocapitalize="off" required>
+            </label>
+            <p role="alert" id="error"></p>
+            <button class="outline" type="submit">聯絡賴試算</button>
+            <p id="privacy">晟達國際資產有限公司僅使用您填寫的資料聯絡您及提供補助諮詢。請勿填寫身分證字號、銀行帳號、密碼或驗證碼。</p>
+          </form>
+          <div id="receipt" hidden tabindex="-1" role="status">
+            <h3>已收到您的預約</h3>
+            <p id="reference"></p>
+            <p id="next"></p>
+            <a id="line" class="outline" rel="noreferrer" hidden>加入專員 LINE</a>
+            <p id="line-id" hidden></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="support">
+      <aside id="greeting" hidden>
+        <img src="./assets/sbir/brand.webp" width="60" height="60" alt="">
+        <div><b>羅彥翔</b><p>嗨！歡迎！請問有什麼疑問，或能幫到您的嗎？</p><a href="#5">留下您的訊息為您預約</a></div>
+      </aside>
+      <button type="button" id="chat" aria-label="諮詢服務" aria-expanded="false" aria-controls="greeting">
+        <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M3 5h26a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H16l-6 6v-6H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg>
+      </button>
+    </div>
+    <a class="mobile-contact" href="#5">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 10 14 2v5C6 8 3 13 2 20c3-5 7-6 12-6v5z"/></svg>發送姓名試算額度
+    </a>
+  </div>
 </body>
 </html>

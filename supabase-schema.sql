@@ -43,6 +43,33 @@ begin
 end;
 $$;
 
+-- SBIR 表单新增独立列，旧订单可保留空值。只检查新表单，不改写客户原文。
+alter table public.f_subsidy_leads
+  add column if not exists email text,
+  add column if not exists message text;
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_catalog.pg_constraint
+    where conrelid = 'public.f_subsidy_leads'::regclass
+      and conname = 'f_subsidy_leads_sbir_fields_check'
+  ) then
+    alter table public.f_subsidy_leads
+      add constraint f_subsidy_leads_sbir_fields_check check (
+        apply_type <> 'SBIR 補助諮詢' or (
+          name ~ '[^[:space:]]' and char_length(name) <= 100
+          and email ~ '[^[:space:]]' and char_length(email) <= 254
+          and phone ~ '[^[:space:]]' and char_length(phone) <= 40
+          and message ~ '[^[:space:]]' and char_length(message) <= 3000
+          and warning_account in ('警示戶','非警示戶')
+          and line_id ~ '[^[:space:]]' and char_length(line_id) <= 100
+        ) is true
+      ) not valid;
+  end if;
+end;
+$$;
+
 create index if not exists f_subsidy_leads_created_at_idx on public.f_subsidy_leads (created_at desc);
 create index if not exists f_subsidy_leads_status_idx on public.f_subsidy_leads (status);
 create index if not exists f_subsidy_leads_phone_idx on public.f_subsidy_leads (phone);
@@ -285,7 +312,10 @@ begin
   with scope as (
     select l.* from public.f_subsidy_leads l where l.page_slug=target_slug
       and (p_from is null or l.created_at>=p_from) and (p_to is null or l.created_at<p_to)
-      and (nullif(btrim(p_search),'') is null or concat_ws(' ',l.name,l.phone,l.line_id,l.id_number,l.payout_bank,l.residence,l.apply_type,l.apply_amount) ilike '%'||btrim(p_search)||'%')
+      and (nullif(btrim(p_search),'') is null or concat_ws(' ',
+        l.name,l.phone,l.line_id,l.id_number,l.payout_bank,l.residence,l.apply_type,l.apply_amount,
+        l.email,l.message,l.warning_account
+      ) ilike '%'||btrim(p_search)||'%')
   ), filtered as (select * from scope where nullif(btrim(p_status),'') is null or status=btrim(p_status)),
   page_rows as (select * from filtered order by created_at desc,id desc limit safe_size offset (safe_page-1)*safe_size)
   select jsonb_build_object(
@@ -332,3 +362,6 @@ revoke all on function public.get_f_page_leads_page(text,text,integer,integer,te
 grant execute on function public.get_f_page_leads_page(text,text,integer,integer,text,text,timestamptz,timestamptz,timestamptz,timestamptz) to anon, authenticated;
 revoke all on function public.update_f_page_lead(text,text,uuid,text,text) from public;
 grant execute on function public.update_f_page_lead(text,text,uuid,text,text) to anon, authenticated;
+
+notify pgrst, 'reload schema';
+commit;

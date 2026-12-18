@@ -1,0 +1,39 @@
+/* Both dashboards must handle long email addresses and multiline enquiries. */
+.lead-title-line, .lead-meta, .meta { flex-wrap: wrap; white-space: normal; }
+.lead-meta, .meta { gap: 6px 18px; line-height: 1.55; }
+.lead-meta span, .meta span, .tag, .name, .lead-name, #detail-title {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.lead-meta .message-preview, .meta .message-preview {
+  flex: 0 0 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.message-preview strong { font-weight: 400; }
+.lead > div, .item { min-width: 0; }
+.lead > .actions { max-width: 525px; }
+.lead > input[type="checkbox"] { width: auto; }
+.detail-value, .item > div { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.field-wide { grid-column: 1 / -1; }
+.drawer-head { align-items: center; gap: 12px; }
+.drawer-head button { flex-shrink: 0; }
+#search { min-width: 0; }
+@media (max-width: 1050px) {
+  .lead { grid-template-columns: 24px minmax(0, 1fr); }
+  .lead > .actions { grid-column: 2; max-width: none; justify-content: flex-start; }
+  #user-email { display: none; }
+}
+@media (max-width: 720px) {
+  .search { flex-basis: 100%; min-width: 0; }
+  .header-nav { flex-wrap: wrap; }
+  .header-nav button { padding-inline: 8px; }
+  .quick, .quick-dates { width: 100%; }
+  .quick button, .quick-dates button { flex: 1; padding-inline: 4px; white-space: nowrap; }
+  .pagination span { min-width: 0; }
+  .lead > .actions button, .lead-actions button { min-height: 38px; }
+  .drawer-body { padding: 14px; }
+}

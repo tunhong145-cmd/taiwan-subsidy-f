@@ -1,21 +1,28 @@
-# Taiwan Subsidy F
+# F 專案 · SBIR 補助諮詢
 
-F 项目独立静态站点：
+| 用途 | 入口 |
+| --- | --- |
+| 預設投放頁 | `landing.html?page=main` |
+| 預設頁預約表單 | `landing.html?page=main#5` |
+| 其他投手 | `landing.html?page=page1`，依投手管理頁產生的編號替換 |
+| 總後台 | `admins.html` |
+| 投手管理 | `agents.html` |
+| 投手後台 | `agent.html?page=main` 或 `agent.html?page=page1` |
 
-- `landing.html?page=main`：正式投放落地页
-- `form.html?page=main`：独立申请表单页
-- `admins.html`：主管理员全部订单后台，可按投手筛选
-- `agents.html`：投手 Page 管理，自动生成 `page1`、`page2`、`page3`……
-- `agent.html?page=page1`：投手独立订单后台
-- 旧的 `admin.html`、`pages-admin.html`、`page-admin.html` 已停用，不再提供跳转
-- `/landing.html?page=main`：`main` 默认投手落地页
-- `/landing.html?page=page1`：其他投手独立落地页；裸域名和旧的 `/?page=...` 地址显示 404
-- `supabase-schema.sql`：只管理 F 专用数据表，不修改 A、B 或其他数据表
+舊的 `form.html` 與 `apply.html` 會保留查詢參數，轉到同一投放頁的 `#5`。裸網域和舊的 `/?page=main` 繼續顯示 404。無效或停用的投放頁無法送件。
 
-所有表单项目都必须填写，但不检查姓名、年龄、电话、身份证等内容格式；客户填写内容会按原样进入 F 项目独立数据表。
+## 資料與分流
 
-客户提交成功后会显示姓名与专员 LINE 引导，并在 3 秒后自动跳转。每个 Page 独立配置 LINE、多个 Facebook Pixel、启用状态和后台密码；订单通过 `page_slug` 隔离，原有订单归入 `main`。
+六個必填欄位為姓名、電子信箱、電話號碼、訊息、警示戶狀態及賴 ID。聯絡訊息儲存在 `message`，不會被內部備註 `notes` 覆寫。新資料以 `apply_type = 'SBIR 補助諮詢'` 區分。舊申請保留原欄位，兩種資料可同時檢視及匯出。
 
-首次启用多投手功能前，请在 `taiwan-subsidy` Supabase SQL Editor 中完整执行最新版 `supabase-schema.sql`。
+每個 Page 使用原設定的 LINE 和 Pixel。預約成功後顯示編號，提供該 Page 的 LINE 聯絡方式，沒有設定時不會改用其他投手的連結。只有寫入成功才發出 Lead 和 CompleteRegistration 事件，事件參數不含表單內容。
 
-Supabase 项目：`xgjnmhedqwehxgwnlggo`。后台使用现有 `admin@taiwan-subsidy.com` Auth 账号登录。
+## 更新與回退
+
+1. 已有多投手的 F 資料庫使用 `sbir-migration.sql`，先新增電子信箱與訊息欄位並更新投手搜尋。只有首次建立全新資料庫才需要 `supabase-schema.sql`。
+2. 發布前核對各 Page 的 LINE 與 Pixel，避免沿用日本版的聯絡對象。同步更新 HTML、`sbir.js`、`sbir.css`、`lead-fields.js`、`lead-fields.css` 和 `assets/sbir/`。資料庫腳本不會隨 GitHub Pages 發布而執行。
+3. 回退時可還原改版前的靜態檔案。保留新增的資料欄位與歷史紀錄，不需要刪表。若還要查詢補助預約，可保留新版後台，只還原投放與表單頁。
+
+## 本機演示
+
+專案旁的 `f-sbir-preview/server.cjs` 可用 Node.js 啟動。開啟 [手機預覽](http://127.0.0.1:4195/mobile) 或 [投放頁](http://127.0.0.1:4195/landing.html?page=main)。僅使用虛構資料，示範後台會自動登入，重啟後資料重置。預覽服務與正式站分開存放，不發布到 GitHub Pages。

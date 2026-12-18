@@ -105,7 +105,7 @@
     script.async = true;
     script.src = 'https://connect.facebook.net/en_US/fbevents.js';
     document.head.appendChild(script);
-    // Do not pass any of the six form fields or enable automatic event detection.
+    // Do not pass form fields or enable automatic event detection.
     for (const id of ids) {
       fbq('set', 'autoConfig', false, id);
       fbq('init', id);
@@ -159,7 +159,7 @@
       event.preventDefault();
       if (sending || form.hidden) return;
       const fields = Object.fromEntries(new FormData(form));
-      for (const key of ['name','email','phone','message','line_id']) {
+      for (const key of ['name','phone','message','line_id']) {
         if (!fields[key]?.trim()) {
           form.elements.namedItem(key).setCustomValidity('此欄位不可留白。');
           form.reportValidity();
@@ -174,7 +174,7 @@
         submissionId ||= crypto.randomUUID();
         const record = {
           id: submissionId, page_slug: page, apply_type: 'SBIR 補助諮詢',
-          name: fields.name, email: fields.email, phone: fields.phone, message: fields.message,
+          name: fields.name, phone: fields.phone, message: fields.message,
           warning_account: fields.warning_account, line_id: fields.line_id,
           apply_amount: '', age: '', residence: '', id_number: '', payout_bank: '',
           source_url: location.origin + location.pathname + '?page=' + page,

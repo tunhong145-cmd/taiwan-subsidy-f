@@ -48,27 +48,19 @@ alter table public.f_subsidy_leads
   add column if not exists email text,
   add column if not exists message text;
 
-do $$
-begin
-  if not exists (
-    select 1 from pg_catalog.pg_constraint
-    where conrelid = 'public.f_subsidy_leads'::regclass
-      and conname = 'f_subsidy_leads_sbir_fields_check'
-  ) then
-    alter table public.f_subsidy_leads
-      add constraint f_subsidy_leads_sbir_fields_check check (
-        apply_type <> 'SBIR 補助諮詢' or (
-          name ~ '[^[:space:]]' and char_length(name) <= 100
-          and email ~ '[^[:space:]]' and char_length(email) <= 254
-          and phone ~ '[^[:space:]]' and char_length(phone) <= 40
-          and message ~ '[^[:space:]]' and char_length(message) <= 3000
-          and warning_account in ('警示戶','非警示戶')
-          and line_id ~ '[^[:space:]]' and char_length(line_id) <= 100
-        ) is true
-      ) not valid;
-  end if;
-end;
-$$;
+-- 舊資料可保留電子信箱，新表單不再收集。原子替換驗證規則，不刪除欄位或紀錄。
+alter table public.f_subsidy_leads
+  drop constraint if exists f_subsidy_leads_sbir_fields_check,
+  add constraint f_subsidy_leads_sbir_fields_check check (
+    apply_type <> 'SBIR 補助諮詢' or (
+      name ~ '[^[:space:]]' and char_length(name) <= 100
+      and (email is null or char_length(email) <= 254)
+      and phone ~ '[^[:space:]]' and char_length(phone) <= 40
+      and message ~ '[^[:space:]]' and char_length(message) <= 3000
+      and warning_account in ('警示戶','非警示戶')
+      and line_id ~ '[^[:space:]]' and char_length(line_id) <= 100
+    ) is true
+  ) not valid;
 
 create index if not exists f_subsidy_leads_created_at_idx on public.f_subsidy_leads (created_at desc);
 create index if not exists f_subsidy_leads_status_idx on public.f_subsidy_leads (status);

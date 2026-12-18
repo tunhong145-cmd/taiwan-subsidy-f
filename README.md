@@ -13,13 +13,13 @@
 
 ## 資料與分流
 
-六個必填欄位為姓名、電子信箱、電話號碼、訊息、警示戶狀態及賴 ID。聯絡訊息儲存在 `message`，不會被內部備註 `notes` 覆寫。新資料以 `apply_type = 'SBIR 補助諮詢'` 區分。舊申請保留原欄位，兩種資料可同時檢視及匯出。
+五個必填欄位為姓名、電話號碼、訊息、警示戶狀態及賴 ID。新表單不收集電子信箱。過去已填寫的信箱仍可查詢及匯出。聯絡訊息儲存在 `message`，不會被內部備註 `notes` 覆寫。新資料以 `apply_type = 'SBIR 補助諮詢'` 區分。舊申請保留原欄位，兩種資料可同時檢視及匯出。
 
 每個 Page 使用原設定的 LINE 和 Pixel。預約成功後顯示編號，提供該 Page 的 LINE 聯絡方式，沒有設定時不會改用其他投手的連結。只有寫入成功才發出 Lead 和 CompleteRegistration 事件，事件參數不含表單內容。
 
 ## 更新與回退
 
-1. 已有多投手的 F 資料庫使用 `sbir-migration.sql`，先新增電子信箱與訊息欄位並更新投手搜尋。只有首次建立全新資料庫才需要 `supabase-schema.sql`。
+1. 已有多投手的 F 資料庫使用 `sbir-migration.sql`，更新五個欄位的必填規則，保留歷史信箱及投手搜尋。只有首次建立全新資料庫才需要 `supabase-schema.sql`。
 2. 發布前核對各 Page 的 LINE 與 Pixel，避免沿用日本版的聯絡對象。同步更新 HTML、`sbir.js`、`sbir.css`、`lead-fields.js`、`lead-fields.css` 和 `assets/sbir/`。資料庫腳本不會隨 GitHub Pages 發布而執行。
 3. 回退時可還原改版前的靜態檔案。保留新增的資料欄位與歷史紀錄，不需要刪表。若還要查詢補助預約，可保留新版後台，只還原投放與表單頁。
 

@@ -1,4 +1,4 @@
-// Both dashboards read the same records. Only the application type determines the field set.
+// Keep old contact addresses visible only on records that actually have one.
 const FLeadFields = (() => {
   'use strict';
   const isSbir = row => row.apply_type === 'SBIR 補助諮詢';
@@ -11,7 +11,9 @@ const FLeadFields = (() => {
     ['line_id', 'LINE ID'], ['id_number', '身分證字號'], ['apply_type', '使用目的'],
     ['apply_amount', '希望金額'], ['payout_bank', '收款銀行'], ['warning_account', '帳戶限制']
   ];
-  const fields = row => isSbir(row) ? sbir : legacy;
+  const currentSbir = sbir.filter(([key]) => key !== 'email');
+  const hasEmail = row => isSbir(row) && Boolean(row.email?.trim());
+  const fields = row => isSbir(row) ? (hasEmail(row) ? sbir : currentSbir) : legacy;
 
   function value(row, key) {
     const raw = row[key] ?? '';
@@ -35,7 +37,7 @@ const FLeadFields = (() => {
 
   function summary(row, escapeHtml) {
     const keys = isSbir(row)
-      ? ['phone', 'line_id', 'email', 'warning_account', 'message']
+      ? ['phone', 'line_id', ...(hasEmail(row) ? ['email'] : []), 'warning_account', 'message']
       : ['phone', 'line_id', 'apply_amount', 'residence'];
     return keys.map(key => {
       const label = fields(row).find(([k]) => k === key)[1];
@@ -60,7 +62,8 @@ const FLeadFields = (() => {
     const hasSbir = rows.some(isSbir);
     const hasLegacy = rows.some(row => !isSbir(row));
     const common = [['page_slug', '來源 Page'], ['created_at', '提交時間']];
-    const columns = hasSbir ? [...common, ['apply_type', '申請類型 / 使用目的'], ...sbir] : [...common, ...legacy];
+    const sbirColumns = rows.some(hasEmail) ? sbir : currentSbir;
+    const columns = hasSbir ? [...common, ['apply_type', '申請類型 / 使用目的'], ...sbirColumns] : [...common, ...legacy];
     if (hasSbir && hasLegacy) {
       // Keep legacy account restrictions separate from Taiwan warning status.
       columns.push(...legacy.filter(([key]) => !columns.some(([k]) => k === key)), ['legacy_warning', '帳戶限制']);

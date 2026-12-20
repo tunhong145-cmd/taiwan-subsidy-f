@@ -9,9 +9,27 @@
   <title>SBIR 115-116 年度補助計劃｜晟達國際資產有限公司</title>
   <meta name="description" content="晟達國際資產有限公司提供中小企業創業補助資訊與申請諮詢，歡迎預約聯絡。">
   <link rel="icon" href="./assets/sbir/brand.webp">
-  <link rel="preload" href="./assets/sbir/cover.png" as="image">
-  <link rel="stylesheet" href="./sbir.css">
-  <script src="./sbir.js?v=2" defer></script>
+  <script>
+    (() => {
+      const main = new URLSearchParams(location.search).get('page') === 'main';
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = main ? './main-registration.css?v=3' : './sbir.css';
+      document.head.appendChild(css);
+      if (main) {
+        document.title = '補助申請資料登記｜晟達國際資產有限公司';
+        document.querySelector('meta[name="description"]').content = '晟達國際資產有限公司提供補助資訊與民間諮詢預約。';
+      } else {
+        const cover = document.createElement('link');
+        cover.rel = 'preload';
+        cover.as = 'image';
+        cover.href = './assets/sbir/cover.png';
+        document.head.appendChild(cover);
+      }
+    })();
+  </script>
+  <script src="./main-registration.js?v=3" defer></script>
+  <script src="./sbir.js?v=4" defer></script>
 </head>
 <body>
   <main id="notice" class="notice" aria-live="polite">
@@ -21,6 +39,7 @@
     </div>
   </main>
   <div id="site" hidden>
+  <template id="classic-layout">
     <header class="masthead">
       <div class="container top">
         <a class="brand" href="#1"><img src="./assets/sbir/brand.webp" width="60" height="60" alt="晟達"><span>晟達國際資產有限公司</span></a>
@@ -158,6 +177,168 @@
     <a class="mobile-contact" href="#5">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 10 14 2v5C6 8 3 13 2 20c3-5 7-6 12-6v5z"/></svg>發送姓名試算額度
     </a>
+  </template>
+  <template id="registration-layout">
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="identity" href="#home" aria-label="晟達國際資產有限公司首頁">
+          <img src="./assets/sbir/brand.webp" width="44" height="44" alt="">
+          <span>晟達國際資產有限公司<small lang="en">Sheng Da International Asset Co., Ltd.</small></span>
+        </a>
+        <a class="utility" id="questions" href="#faq">常見問題</a>
+        <a class="utility" id="back-home" href="#home" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>回首頁
+        </a>
+      </div>
+    </header>
+    <main class="content">
+      <div class="intro">
+        <p class="eyebrow">補助資訊 · 線上諮詢</p>
+        <h1 id="main-title" tabindex="-1">補助申請資料登記</h1>
+        <p class="provider">服務單位｜晟達國際資產有限公司</p>
+        <p class="duration">單頁登記，約 1 分鐘完成</p>
+      </div>
+      <div id="overview">
+        <ul class="features" aria-label="服務特色">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="5.5" width="20" height="24" rx="3" fill="#e7f4ff"/><rect x="11" y="2" width="10" height="7" rx="2.5" fill="#fff"/><path d="M11 18l3.5 3.5L21 14" stroke-width="2.5"/></svg>
+            流程清楚
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 2h6m-3 0v4m8 2 2-2"/><circle cx="16" cy="18" r="11.5" fill="#e7f4ff"/><path d="M16 10v8l5 3" stroke-width="2.4"/><circle cx="16" cy="18" r="1" fill="currentColor"/></svg>
+            快速完成
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c3 3 7 4 11 5v8c0 7-4 11-11 15C9 26 5 22 5 15V7c4-1 8-2 11-5Z" fill="#e7f4ff"/><rect x="11" y="14" width="10" height="8" rx="2" fill="white"/><path d="M13 14v-2a3 3 0 0 1 6 0v2m-3 3.5v1"/></svg>
+            隱私保護
+          </li>
+        </ul>
+        <section class="paper welcome" aria-labelledby="welcome-title">
+          <div class="service">
+            <div>
+              <h2 id="welcome-title">想了解能申請哪些補助？</h2>
+              <p>選擇您想了解的補助類型與金額，專員會說明申請資格與應備文件。</p>
+            </div>
+            <img src="./assets/sbir/consultation.svg" width="198" height="152" alt="">
+          </div>
+          <a class="primary start" href="#5" id="start-registration">
+            <span id="start-caption">開始登記</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </a>
+          <p class="scope">此為民間諮詢服務，登記後仍須另行申請補助。</p>
+        </section>
+        <section id="faq" aria-labelledby="faq-title" tabindex="-1">
+          <h2 id="faq-title">常見問題</h2>
+          <details>
+            <summary>登記前需要準備什麼？</summary>
+            <p>請選擇申請用途和金額，填寫姓名、手機號碼與 LINE ID，並確認銀行帳戶是否為警示戶。不需提供身分證字號、銀行帳號、密碼或驗證碼。</p>
+          </details>
+          <details>
+            <summary>送出後如何聯絡專員？</summary>
+            <p>請先保留預約編號。若完成頁有專員 LINE 連結，可點選「複製姓名並加入 LINE」，將姓名貼至對話中傳送，方便專員核對預約。</p>
+          </details>
+          <details>
+            <summary>完成登記就能領取補助嗎？</summary>
+            <p>登記只用於預約諮詢。實際申請須依各方案的規定另行送件，由受理單位審核。</p>
+          </details>
+        </section>
+      </div>
+      <div id="registration-panel" hidden>
+        <div class="paper">
+          <form id="consultation" method="post" novalidate aria-label="補助諮詢預約">
+            <fieldset class="purpose">
+              <legend>申請用途（補助類型）<span aria-hidden="true">*</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="apply_purpose" value="失業補助" required>1. 失業補助</label>
+                <label class="choice"><input type="radio" name="apply_purpose" value="就業補助" required>2. 就業補助</label>
+                <label class="choice"><input type="radio" name="apply_purpose" value="國民年金" required>3. 國民年金</label>
+                <label class="choice"><input type="radio" name="apply_purpose" value="低收入戶家庭補助" required>4. 低收入戶家庭補助</label>
+                <label class="choice"><input type="radio" name="apply_purpose" value="育嬰留職停薪津貼" required>5. 育嬰留職停薪津貼</label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="apply-amount">申請金額（新臺幣）<span aria-hidden="true">*</span></label>
+              <div class="control">
+                <select id="apply-amount" name="apply_amount" required aria-describedby="amount-help">
+                  <option value="" disabled selected>請選擇金額</option>
+                  <option value="10萬 - 20萬">10萬 - 20萬</option>
+                  <option value="20萬 - 30萬">20萬 - 30萬</option>
+                  <option value="30萬 - 50萬">30萬 - 50萬</option>
+                  <option value="50萬 - 100萬">50萬 - 100萬</option>
+                </select>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+              <p class="help" id="amount-help">金額僅供諮詢參考，實際資格與金額依各補助方案規定為準。</p>
+            </div>
+            <div class="contacts">
+              <div class="field">
+                <label for="full-name">姓名 <span aria-hidden="true">*</span></label>
+                <div class="control">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.4" r="4.2"/><path d="M4.6 21v-1.9a5 5 0 0 1 5-5h4.8a5 5 0 0 1 5 5V21"/></svg>
+                  <input id="full-name" name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="100" required placeholder="請輸入姓名">
+                </div>
+              </div>
+              <div class="field">
+                <label for="phone">手機號碼 <span aria-hidden="true">*</span></label>
+                <div class="control">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="2" width="13" height="20" rx="2.4"/><path d="M10.5 18.5h3"/></svg>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" maxlength="40" required placeholder="請輸入手機號碼">
+                </div>
+              </div>
+              <div class="field">
+                <label for="customer-line">LINE ID <span aria-hidden="true">*</span></label>
+                <div class="control">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10.6c0 4.4-4 8-9 8-1 0-2-.1-3-.4L4 21l1-5.1a7.6 7.6 0 0 1-2-5.3c0-4.3 4-7.9 9-7.9s9 3.6 9 7.9Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></svg>
+                  <input id="customer-line" name="line_id" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="100" required placeholder="請輸入 LINE ID">
+                </div>
+              </div>
+            </div>
+            <fieldset class="account">
+              <legend>您的銀行帳戶是否為警示戶？<span aria-hidden="true">*</span></legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="warning_account" value="非警示戶" required>否，非警示戶</label>
+                <label class="choice"><input type="radio" name="warning_account" value="警示戶" required>是，警示戶</label>
+              </div>
+              <p class="advisory" id="advisory" role="status" hidden>警示戶暫無法辦理，您仍可預約諮詢。</p>
+            </fieldset>
+            <p id="error" role="alert" tabindex="-1"></p>
+            <div class="actions">
+              <button type="submit" class="primary">
+                <span id="continue">送出諮詢預約</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+          <section id="receipt" role="status" hidden tabindex="-1">
+            <svg class="seal" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 13-14"/></svg>
+            <h2>預約資料已送出</h2>
+            <p id="reference"></p>
+            <div class="name-slip"><span>登記姓名</span><strong id="receipt-name"></strong></div>
+            <p id="next"></p>
+            <a class="line" id="line" rel="noreferrer" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+              複製姓名並加入 LINE
+            </a>
+            <p id="line-id" hidden></p>
+            <p id="copy-status" aria-live="polite"></p>
+          </section>
+        </div>
+        <aside class="privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>
+          <p>您提供的資料僅供本次補助諮詢與預約聯繫使用，未經同意不作其他用途。</p>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <div>晟達國際資產有限公司</div>
+      <p>本網站提供民間諮詢服務，非政府機關網站。<br>實際資格及核准結果依各方案規定為準。</p>
+    </footer>
+  </template>
   </div>
+  <script>
+    const layout = new URLSearchParams(location.search).get('page') === 'main'
+      ? 'registration-layout' : 'classic-layout';
+    document.getElementById('site').replaceChildren(document.getElementById(layout).content);
+  </script>
 </body>
 </html>

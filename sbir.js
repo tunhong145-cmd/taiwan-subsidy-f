@@ -147,6 +147,33 @@
     $('5').scrollIntoView({ block: 'start' });
   }
 
+  function saveLead(fields, id) {
+    const record = {
+      id, page_slug: page, apply_type: 'SBIR 補助諮詢',
+      name: fields.name, phone: fields.phone, line_id: fields.line_id,
+      warning_account: fields.warning_account,
+      apply_amount: '', age: '', residence: '', id_number: '', payout_bank: '',
+      source_url: location.origin + location.pathname + '?page=' + page,
+      user_agent: navigator.userAgent, status: 'new'
+    };
+    if (page === 'main') {
+      // The existing SBIR table stores the customer's response in message.
+      // This version has a selected purpose in place of the free-text field.
+      record.message = '申請用途：' + fields.apply_purpose;
+      record.apply_amount = fields.apply_amount;
+    } else {
+      record.message = fields.message;
+    }
+    return post('f_subsidy_leads', record);
+  }
+
+  function trackSavedLead() {
+    if (!local && typeof window.fbq === 'function') {
+      window.fbq('track', 'Lead', { page_slug: page });
+      window.fbq('track', 'CompleteRegistration');
+    }
+  }
+
   function setupForm(config) {
     let sending = false;
     let submissionId;
@@ -172,15 +199,7 @@
       $('error').textContent = '';
       try {
         submissionId ||= crypto.randomUUID();
-        const record = {
-          id: submissionId, page_slug: page, apply_type: 'SBIR 補助諮詢',
-          name: fields.name, phone: fields.phone, message: fields.message,
-          warning_account: fields.warning_account, line_id: fields.line_id,
-          apply_amount: '', age: '', residence: '', id_number: '', payout_bank: '',
-          source_url: location.origin + location.pathname + '?page=' + page,
-          user_agent: navigator.userAgent, status: 'new'
-        };
-        await post('f_subsidy_leads', record);
+        await saveLead(fields, submissionId);
       } catch {
         $('error').textContent = '暫時無法確認預約。已保留您填寫的內容，請稍後再試。';
         submit.disabled = false;
@@ -190,10 +209,7 @@
       }
       form.reset();
       receipt(config, submissionId);
-      if (!local && typeof window.fbq === 'function') {
-        window.fbq('track', 'Lead', { page_slug: page });
-        window.fbq('track', 'CompleteRegistration');
-      }
+      trackSavedLead();
     });
   }
 
@@ -207,10 +223,19 @@
       return unavailable(true);
     }
     if (!config?.active || config.slug !== page) return unavailable(false);
-    setupForm(config);
+    if (page === 'main') {
+      if (typeof mountRegistration !== 'function') return unavailable(true);
+      mountRegistration(form, {
+        saveLead, trackSavedLead, local,
+        lineURL: local ? '' : contactLink(config),
+        lineId: local ? '' : String(config.line_id || '').trim()
+      });
+    } else {
+      setupForm(config);
+    }
     $('notice').hidden = true;
     $('site').hidden = false;
-    navigation();
+    if (page !== 'main') navigation();
     setupEvents(config);
   }
   start();
